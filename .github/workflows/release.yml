@@ -28,12 +28,9 @@ jobs:
           local_maven_user: ${{ secrets.MAVEN_USERNAME }}
           local_maven_token: ${{ secrets.MAVEN_TOKEN }}
         run: ./gradlew build
-      - name: Publish mods
-        run: ./gradlew publishMods
-        env:
-          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-          local_maven_user: ${{ secrets.MAVEN_USERNAME }}
-          local_maven_token: ${{ secrets.MAVEN_TOKEN }}
+
+      - name: Upload a Build Artifact
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: aaaartifact# optional, default is artifact
+          path: build/libs
